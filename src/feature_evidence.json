@@ -1,0 +1,89 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-optimize-the-prayer-counter-increment-mutation-to-respond-faster-when-users-tap-the-counter-button-ensuring-immediate-visual-feedback-without-delay",
+      "featureTitle": "Optimize the prayer counter increment mutation to respond faster when users tap the counter button, ensuring immediate visual feedback without delay",
+      "files": [
+        "frontend/src/components/PrayerCounter.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/CounterPage.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-fix-reliability-issues-where-the-counter-system-stops-responding-or-fails-to-register-taps-ensuring-the-counter-works-consistently-every-time",
+      "featureTitle": "Fix reliability issues where the counter system stops responding or fails to register taps, ensuring the counter works consistently every time",
+      "files": [
+        "frontend/src/components/PrayerCounter.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/CounterPage.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-optimistic-updates-for-the-prayer-counter-so-the-count-increments-instantly-in-the-ui-before-the-backend-confirmation-with-rollback-handling-if-the-backend-request-fails",
+      "featureTitle": "Implement optimistic updates for the prayer counter so the count increments instantly in the UI before the backend confirmation, with rollback handling if the backend request fails",
+      "files": [
+        "frontend/src/components/PrayerCounter.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/CounterPage.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-debouncing-or-throttling-to-prevent-multiple-rapid-taps-from-overwhelming-the-backend-while-still-registering-each-individual-prayer-count-accurately",
+      "featureTitle": "Add debouncing or throttling to prevent multiple rapid taps from overwhelming the backend, while still registering each individual prayer count accurately",
+      "files": [
+        "frontend/src/components/PrayerCounter.tsx",
+        "frontend/src/hooks/useCounterQueue.ts",
+        "frontend/src/hooks/useQueries.ts"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

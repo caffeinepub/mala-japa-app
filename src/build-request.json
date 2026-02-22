@@ -1,0 +1,106 @@
+{
+  "kind": "build_request",
+  "title": "Fix counter system performance and reliability issues",
+  "projectName": "Mala Jhap",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-9",
+      "text": "Optimize the prayer counter increment mutation to respond faster when users tap the counter button, ensuring immediate visual feedback without delay",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-last"
+        ],
+        "quotes": [
+          "Counter system slow kam kar rah hai"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Counter button tap registers and increments within 100ms",
+        "Visual count update appears immediately on tap",
+        "No noticeable lag between tap and count increment"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Fix reliability issues where the counter system stops responding or fails to register taps, ensuring the counter works consistently every time",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-last"
+        ],
+        "quotes": [
+          "much time pe to kam bhi nai Kar Raha raha"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Counter never becomes unresponsive during a prayer session",
+        "All taps are successfully registered and counted",
+        "Error states are handled gracefully with user feedback if backend calls fail",
+        "Counter recovery mechanism implemented if mutation fails"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Implement optimistic updates for the prayer counter so the count increments instantly in the UI before the backend confirmation, with rollback handling if the backend request fails",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-last"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Count increments immediately in UI when tapped",
+        "Backend update happens asynchronously in background",
+        "Count rolls back if backend mutation fails",
+        "User is notified if count failed to save to backend"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Add debouncing or throttling to prevent multiple rapid taps from overwhelming the backend, while still registering each individual prayer count accurately",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-last"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Multiple rapid taps are queued and processed efficiently",
+        "No taps are lost during rapid counting",
+        "Backend is not flooded with simultaneous requests",
+        "Counter remains responsive during rapid tapping"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Investigate and optimize the backend incrementPrayerCount function to reduce latency and improve response time for prayer count updates",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-last"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend incrementPrayerCount function executes in under 50ms",
+        "No unnecessary computations or data fetches during increment",
+        "State updates are efficient and don't block other operations"
+      ]
+    }
+  ],
+  "constraints": [
+    "Maintain existing prayer count data integrity - no counts should be lost during optimization",
+    "Keep the existing single-actor backend architecture",
+    "Do not modify the read-only frontend paths (hooks/useInternetIdentity.ts, hooks/useActor.ts, main.tsx, components/ui)"
+  ],
+  "nonGoals": [
+    "Complete redesign of the counter UI",
+    "Adding offline support or local storage caching",
+    "Changing the prayer counting logic or calculation methods"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

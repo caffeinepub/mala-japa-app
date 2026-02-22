@@ -1,0 +1,114 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Fix counter system performance and reliability issues",
+  "requirements": [
+    {
+      "id": "REQ-9",
+      "summary": "Optimize prayer counter increment mutation for faster response with immediate visual feedback",
+      "acceptanceCriteria": [
+        "Counter button tap registers and increments within 100ms",
+        "Visual count update appears immediately on tap",
+        "No noticeable lag between tap and count increment"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Optimize the incrementPrayerCount mutation to enable optimistic updates and reduce network overhead. Configure mutation settings to return immediately while batching background updates. Remove any blocking behavior that waits for backend confirmation before returning."
+        },
+        {
+          "path": "frontend/src/components/PrayerCounter.tsx",
+          "operation": "modify",
+          "description": "Implement optimistic UI updates that increment the displayed count immediately on tap without waiting for backend confirmation. Ensure the counter button provides instant visual feedback and state changes."
+        },
+        {
+          "path": "frontend/src/pages/CounterPage.tsx",
+          "operation": "modify",
+          "description": "Update the CounterPage to handle optimistic count increments and pass optimistic update handlers to the PrayerCounter component. Ensure the page state reflects immediate updates."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Fix reliability issues where counter system stops responding or fails to register taps",
+      "acceptanceCriteria": [
+        "Counter never becomes unresponsive during a prayer session",
+        "All taps are successfully registered and counted",
+        "Error states are handled gracefully with user feedback if backend calls fail",
+        "Counter recovery mechanism implemented if mutation fails"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add comprehensive error handling and retry logic to the incrementPrayerCount mutation. Implement automatic retry on failure with exponential backoff. Ensure mutation errors are surfaced to the UI layer for user notification."
+        },
+        {
+          "path": "frontend/src/components/PrayerCounter.tsx",
+          "operation": "modify",
+          "description": "Add error state handling and visual feedback for failed mutations. Display error messages to users when backend updates fail. Implement recovery mechanism that allows users to retry failed counts. Prevent the counter from becoming unresponsive by handling loading and error states properly."
+        },
+        {
+          "path": "frontend/src/pages/CounterPage.tsx",
+          "operation": "modify",
+          "description": "Add error boundary handling and toast notifications for counter failures. Ensure the page gracefully handles and displays mutation errors without breaking the counter functionality."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Implement optimistic updates for prayer counter with rollback handling on backend failure",
+      "acceptanceCriteria": [
+        "Count increments immediately in UI when tapped",
+        "Backend update happens asynchronously in background",
+        "Count rolls back if backend mutation fails",
+        "User is notified if count failed to save to backend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Implement optimistic update logic in the incrementPrayerCount mutation using React Query's onMutate, onError, and onSuccess callbacks. Store previous count state for rollback. Update the query cache optimistically before backend confirmation. Implement rollback mechanism that restores previous count if mutation fails."
+        },
+        {
+          "path": "frontend/src/components/PrayerCounter.tsx",
+          "operation": "modify",
+          "description": "Update component to display optimistically updated count from query cache immediately on tap. Handle rollback scenarios where the count reverts to previous value on backend failure. Show user notification when rollback occurs."
+        },
+        {
+          "path": "frontend/src/pages/CounterPage.tsx",
+          "operation": "modify",
+          "description": "Integrate optimistic update behavior from the mutation hook. Display toast notifications when backend save fails and count rolls back to previous value."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Add debouncing or throttling to prevent rapid taps from overwhelming backend while accurately counting each tap",
+      "acceptanceCriteria": [
+        "Multiple rapid taps are queued and processed efficiently",
+        "No taps are lost during rapid counting",
+        "Backend is not flooded with simultaneous requests",
+        "Counter remains responsive during rapid tapping"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useCounterQueue.ts",
+          "operation": "create",
+          "description": "Create a custom hook that implements a queue-based system for handling rapid counter increments. Queue each tap locally and batch process them to the backend at controlled intervals. Ensure no taps are lost by tracking pending increments in memory. Implement throttling logic that sends batched increments to backend every 200-500ms during rapid tapping."
+        },
+        {
+          "path": "frontend/src/components/PrayerCounter.tsx",
+          "operation": "modify",
+          "description": "Integrate the useCounterQueue hook to handle rapid taps. Increment local count immediately for each tap while queuing backend updates. Ensure the UI remains responsive during rapid tapping by updating the displayed count instantly while batching backend calls."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add support for batched increment mutations that can handle multiple count increments in a single backend call. Modify incrementPrayerCount to accept an optional increment amount parameter for batch processing."
+        }
+      ]
+    }
+  ]
+}

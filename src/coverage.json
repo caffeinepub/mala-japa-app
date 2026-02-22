@@ -1,0 +1,100 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-22T15:02:54.660Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 5,
+    "implemented": 4,
+    "items": [
+      {
+        "id": "REQ-10",
+        "summary": "Fix reliability issues where the counter system stops responding or fails to register taps, ensuring the counter works consistently every time",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/components/PrayerCounter.tsx",
+          "frontend/src/pages/CounterPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/components/PrayerCounter.tsx",
+          "frontend/src/pages/CounterPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Implement optimistic updates for the prayer counter so the count increments instantly in the UI before the backend confirmation, with rollback handling if the backend request fails",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/components/PrayerCounter.tsx",
+          "frontend/src/pages/CounterPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/components/PrayerCounter.tsx",
+          "frontend/src/pages/CounterPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Add debouncing or throttling to prevent multiple rapid taps from overwhelming the backend, while still registering each individual prayer count accurately",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useCounterQueue.ts",
+          "frontend/src/components/PrayerCounter.tsx",
+          "frontend/src/hooks/useQueries.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useCounterQueue.ts",
+          "frontend/src/components/PrayerCounter.tsx",
+          "frontend/src/hooks/useQueries.ts"
+        ]
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Investigate and optimize the backend incrementPrayerCount function to reduce latency and improve response time for prayer count updates",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Optimize the prayer counter increment mutation to respond faster when users tap the counter button, ensuring immediate visual feedback without delay",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/components/PrayerCounter.tsx",
+          "frontend/src/pages/CounterPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/components/PrayerCounter.tsx",
+          "frontend/src/pages/CounterPage.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "build-template/README.md",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/components/PrayerCounter.tsx",
+    "frontend/src/hooks/useCounterQueue.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/i18n/translations.ts",
+    "frontend/src/pages/CounterPage.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

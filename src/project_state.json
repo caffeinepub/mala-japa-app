@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Prayer counting app where users create profiles, upload deity images, and tap to count prayers with audio feedback in Hindi, Gujarati, and English. Includes daily notifications, prayer tracking, and daily/weekly reports.",
+  "architectural_notes": [],
+  "known_issues": [
+    "Counter system is slow and sometimes stops working"
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-create-user-profile-system-where-users-can-create-profiles-with-deity-photo-upload-and-deity-name-input",
+      "title": "Create user profile system where users can create profiles with deity photo upload and deity name input",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-tap-to-count-prayer-feature-that-plays-audio-pronunciation-of-the-deity-name-in-the-selected-language-when-tapped",
+      "title": "Implement tap-to-count prayer feature that plays audio pronunciation of the deity name in the selected language when tapped",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-multilingual-support-for-hindi-gujarati-and-english-throughout-the-app-interface-and-audio-feedback",
+      "title": "Add multilingual support for Hindi, Gujarati, and English throughout the app interface and audio feedback",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-support-multiple-deity-profiles-where-users-can-create-separate-profiles-for-different-deities-and-switch-between-them-to-maintain-independent-prayer-counts",
+      "title": "Support multiple deity profiles where users can create separate profiles for different deities and switch between them to maintain independent prayer counts",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-daily-reminder-notifications-that-alert-users-when-it-s-time-to-do-their-prayer-counting",
+      "title": "Implement daily reminder notifications that alert users when it's time to do their prayer counting",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-daily-and-weekly-prayer-count-reports-showing-how-many-prayers-were-counted-each-day-and-weekly-summaries",
+      "title": "Create daily and weekly prayer count reports showing how many prayers were counted each day and weekly summaries",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-cohesive-spiritual-themed-visual-identity-with-warm-reverent-colors-saffron-gold-cream-tones-traditional-patterns-and-calming-typography-that-respects-cultural-aesthetics-across-hindu-jain-and-buddhist-traditions",
+      "title": "Design a cohesive spiritual-themed visual identity with warm, reverent colors (saffron, gold, cream tones), traditional patterns, and calming typography that respects cultural aesthetics across Hindu, Jain, and Buddhist traditions",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-display-deity-profile-placeholder-images-and-app-icon-as-static-assets-in-frontend-public-assets-generated",
+      "title": "Generate and display deity profile placeholder images and app icon as static assets in frontend/public/assets/generated",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-optimize-the-prayer-counter-increment-mutation-to-respond-faster-when-users-tap-the-counter-button-ensuring-immediate-visual-feedback-without-delay",
+      "title": "Optimize the prayer counter increment mutation to respond faster when users tap the counter button, ensuring immediate visual feedback without delay",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-reliability-issues-where-the-counter-system-stops-responding-or-fails-to-register-taps-ensuring-the-counter-works-consistently-every-time",
+      "title": "Fix reliability issues where the counter system stops responding or fails to register taps, ensuring the counter works consistently every time",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-optimistic-updates-for-the-prayer-counter-so-the-count-increments-instantly-in-the-ui-before-the-backend-confirmation-with-rollback-handling-if-the-backend-request-fails",
+      "title": "Implement optimistic updates for the prayer counter so the count increments instantly in the UI before the backend confirmation, with rollback handling if the backend request fails",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-debouncing-or-throttling-to-prevent-multiple-rapid-taps-from-overwhelming-the-backend-while-still-registering-each-individual-prayer-count-accurately",
+      "title": "Add debouncing or throttling to prevent multiple rapid taps from overwhelming the backend, while still registering each individual prayer count accurately",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "User profile creation with deity photo upload and name",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Tap-to-count prayer feature with audio name playback",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Multi-language support for Hindi, Gujarati, and English",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Multiple deity profiles for switching between different prayer counts",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Daily reminder notifications for prayer time",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Daily and weekly prayer count reports/receipts",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Investigate and optimize the backend incrementPrayerCount function to reduce latency and improve response time for prayer count updates",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Divine Counter",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
